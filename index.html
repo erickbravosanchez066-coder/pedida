@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Nosotros</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: #0a0a0a;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Dancing Script', cursive;
+    /* Rojo romántico restaurado */
+        }
+
+        /* Intro: Sencilla y pequeña */
+        #intro {
+            font-size: 1.5rem; 
+            opacity: 0.8;
+            text-align: center;
+            width: 80%;
+            z-index: 10;
+            color: #ebe9ea;
+        }
+
+        /* Final: Con el diseño romántico original */
+        #final {
+            display: none; 
+            opacity: 0;
+            font-size: 3.5rem;
+            text-shadow: 0 0 15px #ff1f5bfb; /* Brillo rojo restaurado */
+            text-align: center;
+            width: 80%;
+            z-index: 10;
+            color: #c20919;
+        }
+
+        /* Animaciones */
+        .fade-out { animation: fadeOut 1.5s forwards; }
+        @keyframes fadeOut {
+            from { opacity: 0.8; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        .fade-in { animation: fadeIn 2.5s forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Corazones */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 31, 90, 0.6); /* Color de corazón ajustado */
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 5;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="musica" loop>
+        <source src="mp3.wav" type="audio/mpeg">
+    </audio>
+
+    <div id="intro">
+        HOY ES UN DÍA ESPECIAL <br> PARA LOS DOS
+    </div>
+
+    <div id="final">
+        ¿ME DARÍAS EL PLACER DE <br> FORMAR UNA GRAN HISTORIA <br> A TU LADO?
+    </div>
+
+    <script>
+        const intro = document.getElementById('intro');
+        const final = document.getElementById('final');
+        const audio = document.getElementById('musica');
+
+        document.addEventListener('click', () => {
+            audio.play().catch(e => console.log("Audio esperando interacción", e));
+            iniciarSecuencia();
+        }, { once: true }); 
+
+        function iniciarSecuencia() {
+            setTimeout(() => {
+                intro.classList.add('fade-out');
+                setInterval(createHeartParticle, 300);
+                setTimeout(() => {
+                    intro.style.display = 'none';
+                    final.style.display = 'block';
+                    final.classList.add('fade-in');
+                }, 1500);
+            }, 4000);
+        }
+
+        function createHeartParticle() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = '❤️';
+            heart.style.color = '#c20919';
+            heart.style.fontSize = Math.random() * 30 + 45 + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 4 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+    </script>
+</body>
+</html>
